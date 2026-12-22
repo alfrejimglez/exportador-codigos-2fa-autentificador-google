@@ -1,0 +1,63 @@
+EXTRAER TUS CLAVES DE GOOGLE AUTHENTICATOR (solo en tu PC, sin red)
+====================================================================
+
+Esto lee el QR de exportación de Google Authenticator en tu propio PC
+y te deja un claves.txt con el nombre y la clave de cada cuenta, para
+pegarlas en los ajustes de la mini app Autenticador en Zepp.
+No se conecta a internet ni envía nada a ningún sitio.
+
+ANTES DE EMPEZAR
+----------------
+La webcam del portátil no enfoca de cerca, así que la forma buena es
+hacer una FOTO del QR con otro móvil (o una captura si tu móvil deja)
+y pasar esa foto al PC.
+OJO con el límite de 10: Google Authenticator mete máximo 10 cuentas
+por QR. Si tienes más de 10, al exportar te enseña VARIOS QR seguidos
+(QR 1 de N, 2 de N...). Haz foto a TODOS y pásalas juntas al script:
+las fusiona en un solo claves.txt sin duplicar, y te avisa si falta
+algún QR del lote.
+
+PASO A PASO
+-----------
+1. En Google Authenticator: menú ⋮ > Transferir cuentas > Exportar
+   cuentas. Selecciona todas y pulsa Siguiente. Si son más de 10,
+   saldrán varios QR seguidos: pasa de uno a otro con el botón de
+   siguiente de la propia app.
+2. Sube el brillo al máximo y haz foto nítida de CADA QR con otro
+   móvil, de frente, sin reflejos y ocupando casi toda la foto.
+   Pásalas al PC (cable, Bluetooth... nunca a una web de QR online).
+3. Instala la librería que lee QR (solo la primera vez). En tu PC
+   con Python 3.13:
+
+       py -3.13 -m pip install opencv-python-headless
+
+4. Ejecuta el script con TODAS las fotos a la vez (o selecciónalas
+   todas y arrástralas encima de extraer_claves.bat):
+
+       py -3.13 extraer_claves_ga.py foto1.jpg foto2.jpg foto3.jpg
+
+   En consola verás "QR 1 de N", "QR 2 de N"... y un aviso si falta
+   algún QR. También vale un txt con textos otpauth-migration://.
+
+5. Se crea claves.txt junto al script, con nombre y clave de cada
+   cuenta. Las claves no salen en la consola, solo en ese archivo.
+6. En el móvil: Zepp > Autenticador > Ajustes. Por cada cuenta pon el
+   nombre y pega su clave con el botón ámbar "Pegar clave secreta".
+7. Comprueba en el reloj que el código coincide con el de Google
+   Authenticator antes de fiarte.
+8. La app Autenticador admite hasta 30 cuentas.
+
+SEGURIDAD (importante)
+----------------------
+- claves.txt y la foto del QR son tus llaves: quien los tenga genera
+  tus códigos. Nunca los compartas ni los subas a ninguna web.
+- Cuando termines, BORRA claves.txt y la foto del QR del PC y del
+  móvil con el que hiciste la foto.
+- No borres Google Authenticator hasta comprobar que todos los códigos
+  del reloj coinciden.
+
+SI NO LEE EL QR
+---------------
+- Exporta menos cuentas (1 sola si hace falta): QR menos denso.
+- Foto más cerca, de frente, sin brillos, brillo al máximo.
+- Que el QR ocupe casi toda la foto y esté enfocado antes de disparar.
